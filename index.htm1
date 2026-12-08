@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikram Notebook All PDF</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f0f4ff;
+  text-align: center;
+  padding: 20px;
+}
+h1 {
+  color: #1746a2;
+}
+.box {
+  background: white;
+  padding: 25px;
+  margin: 20px auto;
+  border-radius: 15px;
+  max-width: 400px;
+}
+a {
+  display: inline-block;
+  background: #1746a2;
+  color: white;
+  padding: 12px 25px;
+  text-decoration: none;
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<h1>Vikram Notebook</h1>
+<h3>All PDF Notes</h3>
+
+<div class="box">
+<h2>History PDF</h2>
+<a href="history.pdf" target="_blank">PDF देखें</a>
+</div>
+
+<footer>Made by Vikram</footer>
+
+</body>
+</html>
