@@ -166,6 +166,86 @@ footer {
 }
 </style>
 <style>
+  <section id="quiz" style="background:white;padding:20px;margin:20px;border-radius:20px;text-align:center;">
+
+<h2>🎮 Vikram Notebook Quiz</h2>
+<p>अपना GK टेस्ट शुरू करें!</p>
+
+<h3 id="question">भारत की राजधानी क्या है?</h3>
+
+<div id="options"></div>
+
+<p id="result"></p>
+<p id="score"></p>
+
+<button onclick="nextQuestion()" id="next">
+अगला सवाल ➡️
+</button>
+
+</section>
+
+<script>
+const questions = [
+{q:"भारत की राजधानी क्या है?",a:["दिल्ली","मुंबई","जयपुर","पटना"],c:0},
+{q:"भारत का राष्ट्रीय पशु कौन है?",a:["शेर","बाघ","हाथी","घोड़ा"],c:1},
+{q:"ताजमहल कहाँ है?",a:["दिल्ली","आगरा","लखनऊ","जयपुर"],c:1},
+{q:"भारत का राष्ट्रीय पक्षी कौन है?",a:["तोता","कबूतर","मोर","हंस"],c:2},
+{q:"भारत का राष्ट्रीय फूल कौन सा है?",a:["गुलाब","कमल","चमेली","सूरजमुखी"],c:1},
+{q:"सूर्य किस दिशा से निकलता है?",a:["पश्चिम","उत्तर","दक्षिण","पूर्व"],c:3},
+{q:"भारत का राष्ट्रीय खेल किसे माना जाता है?",a:["क्रिकेट","हॉकी","कबड्डी","फुटबॉल"],c:1},
+{q:"गंगा नदी का उद्गम किस हिमनद से होता है?",a:["गंगोत्री","सियाचिन","पिंडारी","मिलम"],c:0},
+{q:"भारत का संविधान कब लागू हुआ?",a:["1947","1948","1950","1952"],c:2},
+{q:"UP की राजधानी क्या है?",a:["कानपुर","आगरा","लखनऊ","प्रयागराज"],c:2}
+];
+
+let current=0;
+let score=0;
+let answered=false;
+
+function showQuestion(){
+answered=false;
+document.getElementById("result").innerText="";
+document.getElementById("question").innerText=
+(current+1)+". "+questions[current].q;
+
+let html="";
+questions[current].a.forEach((option,i)=>{
+html+=`<button style="display:block;width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #777" onclick="checkAnswer(${i})">${option}</button>`;
+});
+
+document.getElementById("options").innerHTML=html;
+document.getElementById("next").style.display="none";
+}
+
+function checkAnswer(i){
+if(answered)return;
+answered=true;
+
+if(i===questions[current].c){
+score++;
+document.getElementById("result").innerText="✅ सही जवाब!";
+}else{
+document.getElementById("result").innerText="❌ गलत जवाब!";
+}
+
+document.getElementById("score").innerText="स्कोर: "+score;
+document.getElementById("next").style.display="inline-block";
+}
+
+function nextQuestion(){
+current++;
+if(current<questions.length){
+showQuestion();
+}else{
+document.getElementById("quiz").innerHTML=
+`<h2>🏆 Quiz पूरा हुआ!</h2>
+<h3>आपका स्कोर: ${score}/10</h3>
+<button onclick="location.reload()">दोबारा खेलें</button>`;
+}
+}
+
+showQuestion();
+</script>
 body {
   margin: 0;
   background: #eef1ff;
