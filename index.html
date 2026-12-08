@@ -69,3 +69,43 @@ function searchPDF() {
  });
 }
 </script>
+<style>
+#welcome {
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#141e30,#243b55);
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+text-align:center;
+animation:hide 1s ease 4s forwards;
+}
+
+#welcome h1 {
+font-size:30px;
+animation:zoom 1.5s infinite alternate;
+}
+
+#welcome p {
+font-size:20px;
+}
+
+@keyframes zoom {
+from {transform:scale(1);}
+to {transform:scale(1.1);}
+}
+
+@keyframes hide {
+to {opacity:0;visibility:hidden;}
+}
+</style>
+
+<div id="welcome">
+<h1>🌟 WELCOME 🌟</h1>
+<h2>VIKRAM NOTEBOOK</h2>
+<p>📚 Your Study Partner</p>
+<p>✨ Learn • Practice • Succeed</p>
+</div>
